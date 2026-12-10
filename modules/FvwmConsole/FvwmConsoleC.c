@@ -41,10 +41,10 @@ void main ( int argc, char *argv[]) {
   int  clen; /* command length */
   int  pid;  /* child process id */
   
-  signal (SIGCHLD, dofclose);  
-  signal (SIGINT, dofclose);  
-  signal (SIGQUIT, dofclose);  
-  signal (SIGPIPE, dofclose);  
+  signal (SIGCHLD, (void (*)(int)) dofclose);
+  signal (SIGINT, (void (*)(int)) dofclose);
+  signal (SIGQUIT, (void (*)(int)) dofclose);
+  signal (SIGPIPE, (void (*)(int)) dofclose);
 
   if (argc == 0) {exit(1);}
   if (argc != FCARGS) {

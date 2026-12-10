@@ -33,7 +33,7 @@
 #include <sys/select.h>
 #endif
 
-void dummy () {
+static void dummy (FILE *restrict stream, const char *restrict format, ...) {
 }
 
 #ifdef DEBUG
@@ -267,7 +267,6 @@ int FontWidth (XFontStruct *xfs)
 /* read the configuration file */
 void ReadConfig ()
 {
-  FILE *fp, *fopen();
   int prog_name_len, i, j, l, extra;
   char *line_buf;
   char *cp;
@@ -1606,7 +1605,6 @@ void MainLoop ()
 /* main procedure */
 void main (int argc, char **argv)
 {
-  FILE *fdopen();
   int i;
 
 #ifdef I18N

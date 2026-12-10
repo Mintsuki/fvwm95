@@ -32,6 +32,8 @@ int NbArg[6];		/* Tableau: nb d'args pour chaque couche */
 int SPileArg;		/* Taille de la pile d'arguments */
 long l;
 
+extern int yylex(void);
+
 /* Initialisation globale */
 void InitVarGlob()
 {

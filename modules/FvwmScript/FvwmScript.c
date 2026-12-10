@@ -22,6 +22,7 @@ extern CaseObj *TabCObj;
 #ifdef DEBUG
 extern int __bounds_debug_no_checking;
 #endif
+extern int yyparse(void);
 
 /* Constante de couleurs utilise dans le tableau TabColor */
 #define black 0

@@ -92,10 +92,10 @@ void main(int argc, char **argv){
   eargv[j] = NULL;
 
   /* Dead pipes mean fvwm or client died */
-  signal (SIGPIPE, DeadPipe);  
-  signal (SIGINT, SigHandler);  
-  signal (SIGQUIT, SigHandler);  
-  signal (SIGCHLD, SigHandler);  
+  signal (SIGPIPE, (void(*)(int)) DeadPipe);
+  signal (SIGINT, (void(*)(int)) SigHandler);
+  signal (SIGQUIT, (void(*)(int)) SigHandler);
+  signal (SIGCHLD, (void(*)(int)) SigHandler);
 
   fd[0] = atoi(argv[1]);
   fd[1] = atoi(argv[2]);
